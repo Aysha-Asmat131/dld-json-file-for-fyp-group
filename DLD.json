@@ -1,0 +1,544 @@
+{
+    "name": "DLD",
+    "type": "dataflow",
+    "version": "0.1.0",
+    "components": [
+        {
+            "id": "and_gate",
+            "label": "AND Gate",
+            "style": {
+                "type": "circle",
+                "left": 0,
+                "top": 0,
+                "radius": 25,
+                "fill": "blue"
+            },
+            "text": [
+                {
+                    "content": "AND",
+                    "fontSize": 14,
+                    "fill": "white",
+                    "textAlign": "center",
+                    "area": [[0,0],[50,50]]
+                }
+            ],
+            "dimensions": [50,50],
+            "inpins": [[0,25,"left"], [50,25,"right"]],
+            "outpins": [[25,50,"bottom"]],
+            "props": [],
+            "code": "$1 = @1 and @2"
+        },
+        {
+            "id": "or_gate",
+            "label": "OR Gate",
+            "style": {
+                "type": "circle",
+                "left": 0,
+                "top": 0,
+                "radius": 25,
+                "fill": "green"
+            },
+            "text": [
+                {
+                    "content": "OR",
+                    "fontSize": 14,
+                    "fill": "white",
+                    "textAlign": "center",
+                    "area": [[0,0],[50,50]]
+                }
+            ],
+            "dimensions": [50,50],
+            "inpins": [[0,25,"left"], [50,25,"right"]],
+            "outpins": [[25,50,"bottom"]],
+            "props": [],
+            "code": "$1 = @1 or @2"
+        },
+        {
+            "id": "not_gate",
+            "label": "NOT Gate",
+            "style": {
+                "type": "circle",
+                "left": 0,
+                "top": 0,
+                "radius": 25,
+                "fill": "red"
+            },
+            "text": [
+                {
+                    "content": "NOT",
+                    "fontSize": 14,
+                    "fill": "white",
+                    "textAlign": "center",
+                    "area": [[0,0],[50,50]]
+                }
+            ],
+            "dimensions": [50,50],
+            "inpins": [[25,0,"top"]],
+            "outpins": [[25,50,"bottom"]],
+            "props": [],
+            "code": "$1 = not @1"
+        },
+        {
+            "id": "mux",
+            "label": "Multiplexer",
+            "style": {
+                "type": "rect",
+                "left": 0,
+                "top": 0,
+                "width": 100,
+                "height": 50,
+                "fill": "purple"
+            },
+            "text": [
+                {
+                    "content": "MUX",
+                    "fontSize": 14,
+                    "fill": "white",
+                    "textAlign": "center",
+                    "area": [[0,0],[100,50]]
+                }
+            ],
+            "dimensions": [100,50],
+            "inpins": [[0,25,"left"], [50,25,"right"], [100,25,"select"]],
+            "outpins": [[50,50,"bottom"]],
+            "props": [],
+            "code": "$1 = @1 if not @3 else @2"
+        },
+        {
+            "id": "input",
+            "label": "Read",
+            "style": {
+                "type": "circle",
+                "left": 0,
+                "top": 0,
+                "radius": 25,
+                "fill": "blue"
+            },
+            "text": [
+                {
+                    "content": "Input",
+                    "fontSize": 14,
+                    "fill": "white",
+                    "textAlign": "center",
+                    "area": [[0,0],[50,50]]
+                }
+            ],
+            "dimensions": [50,50],
+            "inpins": [],
+            "outpins": [[25,50,"bottom"]],
+            "props": ["prompt"],
+            "code": "$1 = input(#1)"
+        },
+        {
+            "id": "output",
+            "label": "Write",
+            "style": {
+                "type": "circle",
+                "left": 0,
+                "top": 0,
+                "radius": 25,
+                "fill": "green"
+            },
+            "text": [
+                {
+                    "content": "Output",
+                    "fontSize": 14,
+                    "fill": "white",
+                    "textAlign": "center",
+                    "area": [[0,0],[50,50]]
+                }
+            ],
+            "dimensions": [50,50],
+            "inpins": [[25,0,"top"]],
+            "outpins": [],
+            "props": [],
+            "code": "print(@1)"
+        },
+        {
+            "id": "nand_gate",
+            "label": "NAND Gate",
+            "style": {
+                "type": "circle",
+                "left": 0,
+                "top": 0,
+                "radius": 25,
+                "fill": "blue"
+            },
+            "text": [
+                {
+                    "content": "NAND",
+                    "fontSize": 14,
+                    "fill": "white",
+                    "textAlign": "center",
+                    "area": [[0, 0], [50, 50]]
+                }
+            ],
+            "dimensions": [50, 50],
+            "inpins": [[0, 25, "left"], [50, 25, "right"]],
+            "outpins": [[25, 50, "bottom"]],
+            "props": [],
+            "code": "$1 = not (@1 and @2)"
+        },
+        {
+            "id": "nor_gate",
+            "label": "NOR Gate",
+            "style": {
+                "type": "circle",
+                "left": 0,
+                "top": 0,
+                "radius": 25,
+                "fill": "green"
+            },
+            "text": [
+                {
+                    "content": "NOR",
+                    "fontSize": 14,
+                    "fill": "white",
+                    "textAlign": "center",
+                    "area": [[0, 0], [50, 50]]
+                }
+            ],
+            "dimensions": [50, 50],
+            "inpins": [[0, 25, "left"], [50, 25, "right"]],
+            "outpins": [[25, 50, "bottom"]],
+            "props": [],
+            "code": "$1 = not (@1 or @2)"
+        },
+        {
+            "id": "xor_gate",
+            "label": "XOR Gate",
+            "style": {
+                "type": "circle",
+                "left": 0,
+                "top": 0,
+                "radius": 25,
+                "fill": "red"
+            },
+            "text": [
+                {
+                    "content": "XOR",
+                    "fontSize": 14,
+                    "fill": "white",
+                    "textAlign": "center",
+                    "area": [[0, 0], [50, 50]]
+                }
+            ],
+            "dimensions": [50, 50],
+            "inpins": [[0, 25, "left"], [50, 25, "right"]],
+            "outpins": [[25, 50, "bottom"]],
+            "props": [],
+            "code": "$1 = @1 != @2"
+        },
+        {
+            "id": "xnor_gate",
+            "label": "XNOR Gate",
+            "style": {
+                "type": "circle",
+                "left": 0,
+                "top": 0,
+                "radius": 25,
+                "fill": "purple"
+            },
+            "text": [
+                {
+                    "content": "XNOR",
+                    "fontSize": 14,
+                    "fill": "white",
+                    "textAlign": "center",
+                    "area": [[0, 0], [50, 50]]
+                }
+            ],
+            "dimensions": [50, 50],
+            "inpins": [[0, 25, "left"], [50, 25, "right"]],
+            "outpins": [[25, 50, "bottom"]],
+            "props": [],
+            "code": "$1 = not (@1 != @2)"
+        },
+        {
+            "id": "demux",
+            "label": "Demultiplexer",
+            "style": {
+                "type": "rect",
+                "left": 0,
+                "top": 0,
+                "width": 100,
+                "height": 50,
+                "fill": "orange"
+            },
+            "text": [
+                {
+                    "content": "DEMUX",
+                    "fontSize": 14,
+                    "fill": "white",
+                    "textAlign": "center",
+                    "area": [[0, 0], [100, 50]]
+                }
+            ],
+            "dimensions": [100, 50],
+            "inpins": [[50, 25, "input"], [100, 25, "select"]],
+            "outpins": [[0, 50, "out0"], [100, 50, "out1"]],
+            "props": [],
+            "code": "$1, $2 = @1 if @2 == 0 else 0, @1 if @2 == 1 else 0"
+        },
+        {
+            "id": "encoder",
+            "label": "Encoder",
+            "style": {
+                "type": "rect",
+                "left": 0,
+                "top": 0,
+                "width": 100,
+                "height": 50,
+                "fill": "cyan"
+            },
+            "text": [
+                {
+                    "content": "Encoder",
+                    "fontSize": 14,
+                    "fill": "white",
+                    "textAlign": "center",
+                    "area": [[0, 0], [100, 50]]
+                }
+            ],
+            "dimensions": [100, 50],
+            "inpins": [[0, 50, "input0"], [50, 50, "input1"]],
+            "outpins": [[100, 25, "encoded"]],
+            "props": [],
+            "code": "$1 = (@2 == 1 ? 1 : (@1 == 1 ? 0 : -1))"
+        },
+        {
+            "id": "decoder",
+            "label": "Decoder",
+            "style": {
+                "type": "rect",
+                "left": 0,
+                "top": 0,
+                "width": 100,
+                "height": 50,
+                "fill": "blue"
+            },
+            "text": [
+                {
+                    "content": "Decoder",
+                    "fontSize": 14,
+                    "fill": "white",
+                    "textAlign": "center",
+                    "area": [[0,0],[100,50]]
+                }
+            ],
+            "dimensions": [100,50],
+            "inpins": [[50,25,"input"]],
+            "outpins": [[0,50,"out0"], [100,50,"out1"]],
+            "props": [],
+            "code": "$1, $2 = (@1 == 0 ? 1 : 0), (@1 == 1 ? 1 : 0)"
+        },
+        {
+            "id": "half_adder",
+            "label": "Half Adder",
+            "style": {
+                "type": "rect",
+                "left": 0,
+                "top": 0,
+                "width": 100,
+                "height": 50,
+                "fill": "green"
+            },
+            "text": [
+                {
+                    "content": "Half Adder",
+                    "fontSize": 14,
+                    "fill": "white",
+                    "textAlign": "center",
+                    "area": [[0,0],[100,50]]
+                }
+            ],
+            "dimensions": [100,50],
+            "inpins": [[0,25,"A"], [50,25,"B"]],
+            "outpins": [[100,25,"Sum"], [100,50,"Carry"]],
+            "props": [],
+            "code": "$1 = @1 ^ @2; $2 = @1 and @2"
+        },
+        {
+            "id": "full_adder",
+            "label": "Full Adder",
+            "style": {
+                "type": "rect",
+                "left": 0,
+                "top": 0,
+                "width": 100,
+                "height": 50,
+                "fill": "red"
+            },
+            "text": [
+                {
+                    "content": "Full Adder",
+                    "fontSize": 14,
+                    "fill": "white",
+                    "textAlign": "center",
+                    "area": [[0,0],[100,50]]
+                }
+            ],
+            "dimensions": [100,50],
+            "inpins": [[0,25,"A"], [50,25,"B"], [100,25,"Cin"]],
+            "outpins": [[100,25,"Sum"], [100,50,"Cout"]],
+            "props": [],
+            "code": "$1 = (@1 ^ @2) ^ @3; $2 = (@1 and @2) or ((@1 ^ @2) and @3)"
+        },
+        {
+            "id": "half_subtractor",
+            "label": "Half Subtractor",
+            "style": {
+                "type": "rect",
+                "left": 0,
+                "top": 0,
+                "width": 100,
+                "height": 50,
+                "fill": "purple"
+            },
+            "text": [
+                {
+                    "content": "Half Subtractor",
+                    "fontSize": 14,
+                    "fill": "white",
+                    "textAlign": "center",
+                    "area": [[0,0],[100,50]]
+                }
+            ],
+            "dimensions": [100,50],
+            "inpins": [[0,25,"A"], [50,25,"B"]],
+            "outpins": [[100,25,"Diff"], [100,50,"Borrow"]],
+            "props": [],
+            "code": "$1 = @1 ^ @2; $2 = not @1 and @2"
+        },
+        {
+            "id": "full_subtractor",
+            "label": "Full Subtractor",
+            "style": {
+                "type": "rect",
+                "left": 0,
+                "top": 0,
+                "width": 100,
+                "height": 50,
+                "fill": "orange"
+            },
+            "text": [
+                {
+                    "content": "Full Subtractor",
+                    "fontSize": 14,
+                    "fill": "white",
+                    "textAlign": "center",
+                    "area": [[0,0],[100,50]]
+                }
+            ],
+            "dimensions": [100,50],
+            "inpins": [[0,25,"A"], [50,25,"B"], [100,25,"Bin"]],
+            "outpins": [[100,25,"Diff"], [100,50,"Bout"]],
+            "props": [],
+            "code": "$1 = (@1 ^ @2) ^ @3; $2 = (not @1 and @2) or (not (@1 ^ @2) and @3)"
+        },
+        {
+            "id": "sr_latch",
+            "label": "SR Latch",
+            "style": {
+                "type": "rect",
+                "left": 0,
+                "top": 0,
+                "width": 100,
+                "height": 50,
+                "fill": "blue"
+            },
+            "text": [
+                {
+                    "content": "SR Latch",
+                    "fontSize": 14,
+                    "fill": "white",
+                    "textAlign": "center",
+                    "area": [[0,0],[100,50]]
+                }
+            ],
+            "dimensions": [100,50],
+            "inpins": [[0,25,"S"], [50,25,"R"]],
+            "outpins": [[100,25,"Q"], [100,50,"Qbar"]],
+            "props": [],
+            "code": "$1, $2 = (not @2 and (@1 or $1)), not $1"
+        },
+        {
+            "id": "d_flip_flop",
+            "label": "D Flip-Flop",
+            "style": {
+                "type": "rect",
+                "left": 0,
+                "top": 0,
+                "width": 100,
+                "height": 50,
+                "fill": "green"
+            },
+            "text": [
+                {
+                    "content": "D Flip-Flop",
+                    "fontSize": 14,
+                    "fill": "white",
+                    "textAlign": "center",
+                    "area": [[0,0],[100,50]]
+                }
+            ],
+            "dimensions": [100,50],
+            "inpins": [[0,25,"D"], [50,25,"Clock"]],
+            "outpins": [[100,25,"Q"], [100,50,"Qbar"]],
+            "props": [],
+            "code": "$1, $2 = (@2 ? @1 : $1), not $1"
+        },
+        {
+            "id": "pos_edge_detector",
+            "label": "P Edge Detector",
+            "style": {
+                "type": "rect",
+                "left": 0,
+                "top": 0,
+                "width": 100,
+                "height": 50,
+                "fill": "red"
+            },
+            "text": [
+                {
+                    "content": "P Edge Detector",
+                    "fontSize": 14,
+                    "fill": "white",
+                    "textAlign": "center",
+                    "area": [[0,0],[100,50]]
+                }
+            ],
+            "dimensions": [100,50],
+            "inpins": [[50,25,"Input"]],
+            "outpins": [[100,25,"Edge"]],
+            "props": [],
+            "code": "$1 = @1 and not $1"
+        },
+        {
+            "id": "neg_edge_detector",
+            "label": "N Edge Detector",
+            "style": {
+                "type": "rect",
+                "left": 0,
+                "top": 0,
+                "width": 100,
+                "height": 50,
+                "fill": "red"
+            },
+            "text": [
+                {
+                    "content": "N Edge Detector",
+                    "fontSize": 14,
+                    "fill": "white",
+                    "textAlign": "center",
+                    "area": [[0,0],[100,50]]
+                }
+            ],
+            "dimensions": [100,50],
+            "inpins": [[50,25,"Input"]],
+            "outpins": [[100,25,"Edge"]],
+            "props": [],
+            "code": "$1 = not @1 and $1"
+        }
+    ]
+}
